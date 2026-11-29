@@ -15,6 +15,7 @@ RUN useradd --create-home --shell /bin/bash appuser && \
 
 USER appuser
 COPY src/ ./src/
+COPY frontend/ ./frontend/
 COPY pyproject.toml .
 COPY docs/ ./docs/
 EXPOSE 8000
