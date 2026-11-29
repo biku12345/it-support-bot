@@ -213,3 +213,12 @@ async def list_documents():
         "uploaded_files": files,
         "total_chunks_in_kb": stats.get("document_count", 0),
     }
+
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
+
+app.mount("/static", StaticFiles(directory="frontend"), name="static")
+
+@app.get("/")
+async def serve_ui():
+    return FileResponse("frontend/index.html")
